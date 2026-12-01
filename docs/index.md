@@ -25,7 +25,7 @@ Built for **AI agents that think ahead**:
 - **Session continuity** -- rewind and resume long-running agent
   workflows with full filesystem context preserved.
 
-`contree-cli` is the command-line client that talks to the ConTree API.
+The `contree` command talks to the ConTree API. `contree-sdk` provides the command.
 
 ```bash
 contree use tag:ubuntu:latest      # pick an image for current terminal
@@ -94,8 +94,8 @@ JSON, CSV, and TSV output. Detached runs, operation monitoring,
 shebang scripts — built for automation.
 :::
 
-:::{grid-item-card} Lightweight
-A single runtime dependency: the `contree-client` library.
+:::{grid-item-card} Included in the SDK
+Install `contree-sdk` to use the SDK and the `contree` command.
 :::
 
 :::{grid-item-card} Multi-Profile

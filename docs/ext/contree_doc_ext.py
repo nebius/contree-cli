@@ -1,7 +1,7 @@
 """Sphinx extension that auto-generates CLI reference from argparse parsers.
 
 Provides a ``contree-command`` directive that introspects the live
-``contree_cli.arguments.parser`` object and renders structured docs for any
+``contree_sdk.cli.arguments.parser`` object and renders structured docs for any
 registered command (or ``__global__`` for top-level options).
 
 Builds docutils nodes directly (no RST/MyST text generation) so it works
@@ -19,7 +19,7 @@ from sphinx.util.docutils import SphinxDirective
 
 
 def _get_parser() -> argparse.ArgumentParser:
-    from contree_cli.arguments import parser
+    from contree_sdk.cli.arguments import parser
 
     return parser
 

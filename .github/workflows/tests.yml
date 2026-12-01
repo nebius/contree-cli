@@ -25,31 +25,8 @@ jobs:
       - name: Set up Python
         run: uv python install ${{ env.DEFAULT_PYTHON }}
 
-      - name: Install dependencies
-        run: uv sync --group dev
-
       - name: Run ruff
-        run: uv run ruff check .
-
-  typecheck:
-    name: Type Check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-
-      - name: Set up Python
-        run: uv python install ${{ env.DEFAULT_PYTHON }}
-
-      - name: Install dependencies
-        run: uv sync --group dev
-
-      - name: Run mypy
-        run: uv run mypy contree_cli
+        run: uv run --only-group dev ruff check .
 
   test:
     name: Test Python ${{ matrix.python-version }} on ${{ matrix.os }}
@@ -72,7 +49,13 @@ jobs:
         run: uv python install ${{ matrix.python-version }}
 
       - name: Install dependencies
-        run: uv sync --group dev
+        run: uv sync --group dev --no-install-project --python ${{ matrix.python-version }}
+
+      - name: Build and install the metapackage
+        shell: bash
+        run: |
+          uv build --python ${{ matrix.python-version }}
+          uv pip install --no-deps dist/*.whl
 
       - name: Run tests
-        run: uv run pytest -v --tb=short
+        run: uv run --no-sync pytest -v --tb=short

@@ -2,14 +2,12 @@ import importlib.metadata
 import os
 import sys
 
-# Add project root so the extension can import contree_cli
-sys.path.insert(0, os.path.abspath(".."))
 # Add local extensions
 sys.path.insert(0, os.path.abspath("ext"))
 
 project = "contree-cli"
 author = "ConTree"
-release = importlib.metadata.version("contree-cli")
+release = importlib.metadata.version("contree-sdk")
 version = ".".join(release.split(".")[:2])
 
 extensions = [

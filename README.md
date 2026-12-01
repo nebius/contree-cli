@@ -5,6 +5,8 @@
 
 Command-line client for the [ConTree](https://contree.dev) sandboxing platform — secure, VM-isolated sandboxes with git-like branching for AI agents and developers.
 
+`contree-sdk` provides the `contree` command. The `contree-cli` package installs the SDK for compatibility.
+
 ```bash
 eval $(contree use tag:ubuntu:latest)   # pick a base image for current session
 contree run apt-get update -qq          # each run snapshots the result
@@ -33,10 +35,10 @@ contree session rollback -- -2          # or rewind two steps
 pip install contree-cli
 ```
 
-Or with [uv](https://docs.astral.sh/uv/):
+Install the SDK directly with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv tool install contree-cli
+uv tool install contree-sdk
 ```
 
 <details>
@@ -44,7 +46,7 @@ uv tool install contree-cli
 
 ```bash
 # pipx
-pipx install contree-cli
+pipx install contree-sdk
 
 # From source
 git clone https://github.com/nebius/contree-cli.git
@@ -60,7 +62,22 @@ Verify:
 contree --help
 ```
 
-**Requirements:** Python 3.10+.
+**Requirements**
+
+Python 3.10 through 3.14.
+
+### Upgrade from the standalone CLI
+
+Remove the old `contree-cli` tool before installing `contree-sdk` with `uv tool` or pipx.
+
+In a pip environment, remove the old `contree-cli` package first. Reinstall the SDK to restore the `contree` command if the SDK was already installed in that environment.
+
+```bash
+pip uninstall contree-cli
+pip install --force-reinstall contree-cli
+```
+
+The SDK uses existing authentication profiles and a new default session database. If you set `CONTREE_SESSION_DB`, use a new path for the SDK to preserve the standalone CLI database.
 
 ## Quick Start
 
@@ -309,7 +326,7 @@ Credentials come strictly from the saved profile at runtime. `--token`, `--url`,
 
 ## Dependencies
 
-`contree-cli` has a single runtime dependency: the `contree-client` library, which provides the HTTP transport and typed API bindings.
+`contree-cli` depends on `contree-sdk`.
 
 ## Development
 
@@ -321,12 +338,10 @@ uv sync --group dev
 
 ```bash
 make lint       # ruff check --fix
-make types      # mypy strict mode
-make check      # lint + types
-make tests      # lint + types + pytest
+make tests      # lint and installation check
 ```
 
-The project enforces strict mypy and ruff linting (E/F/W/I/UP/B/SIM/RUF rules).
+Develop CLI commands in the [contree-sdk repository](https://github.com/nebius/contree-sdk).
 
 ## Documentation
 
