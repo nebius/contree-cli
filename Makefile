@@ -1,4 +1,4 @@
-.PHONY: lint types check tests docs docs-clean
+.PHONY: lint check tests docs docs-clean
 
 all: check tests
 
@@ -6,13 +6,10 @@ lint:
 	uv run ruff format
 	uv run ruff check --fix
 
-types:
-	uv run mypy contree_cli
-
-check: lint types
+check: lint
 
 tests: check
-	uv run pytest --cov=contree_cli --cov-report=term-missing
+	uv run pytest
 
 docs-mintlify:
 	$(MAKE) -C docs mintlify

@@ -1,9 +1,9 @@
 [project]
 name = "contree-cli"
 version = "0.6.0"
-description = "CLI client for the ConTree sandbox platform"
+description = "Compatibility package for the ConTree command supplied by contree-sdk"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10, <3.15"
 license = {file = "LICENSE"}
 authors = [
     {name = "Dmitry Orlov", email = "mosquito@nebius.com"},
@@ -24,10 +24,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Build Tools",
     "Topic :: System :: Shells",
-    "Typing :: Typed",
 ]
 dependencies = [
-    "contree-client~=0.6.0",
+    "contree-sdk>=0.5.3",
 ]
 
 [project.urls]
@@ -42,18 +41,12 @@ requires = ["uv_build>=0.10.4,<0.11.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "contree_cli"
-module-root = ""
-
-[project.scripts]
-contree = "contree_cli.__main__:main"
+module-name = []
 
 [dependency-groups]
 dev = [
     "pytest",
-    "mypy",
     "ruff",
-    "pytest-cov>=7.0.0",
 ]
 docs = [
     "sphinx>=7.0",
@@ -65,10 +58,6 @@ docs = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-
-[tool.mypy]
-strict = true
-python_version = "3.10"
 
 [tool.ruff]
 target-version = "py310"

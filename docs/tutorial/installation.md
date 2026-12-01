@@ -6,8 +6,9 @@ icon: download
 
 ## Requirements
 
-- Python 3.10 or later
-- The `contree-client` library (installed automatically)
+- Python 3.10 through 3.14
+
+`contree-sdk` provides the `contree` command. The `contree-cli` package installs the SDK for compatibility.
 
 ## Install
 
@@ -16,7 +17,7 @@ icon: download
 
 :::{tab-item} uv (recommended)
 ```bash
-uv tool install contree-cli
+uv tool install contree-sdk
 ```
 :::
 
@@ -28,7 +29,7 @@ pip install contree-cli
 
 :::{tab-item} pipx
 ```bash
-pipx install contree-cli
+pipx install contree-sdk
 ```
 :::
 
@@ -47,16 +48,28 @@ Verify the installation:
 contree --help
 ```
 
+### Upgrade from the standalone CLI
+
+Remove the old `contree-cli` tool before installing `contree-sdk` with `uv tool` or pipx.
+
+In a pip environment, remove the old package first and reinstall through the compatibility package.
+
+```bash
+pip uninstall contree-cli
+pip install --force-reinstall contree-cli
+```
+
+The SDK uses existing authentication profiles and a new default session database. If you set `CONTREE_SESSION_DB`, use a new path for the SDK to preserve the standalone CLI database.
+
 ### Development setup
 
-To work on contree-cli itself:
+Use the [contree-sdk repository](https://github.com/nebius/contree-sdk) to develop CLI commands. Use this repository to work on the compatibility package and CLI documentation.
 
 ```bash
 git clone https://github.com/nebius/contree-cli.git
 cd contree-cli
 uv sync --group dev
-make check    # lint + type check
-make tests    # lint + type check + pytest
+make tests
 ```
 
 ## Authenticate
