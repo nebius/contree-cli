@@ -7,8 +7,9 @@ from importlib.metadata import distribution
 def test_installation_provides_sdk_command(tmp_path, monkeypatch):
     metapackage = distribution("contree-cli")
     sdk = distribution("contree-sdk")
-    assert not metapackage.entry_points.select(group="console_scripts")
-    assert sdk.entry_points.select(group="console_scripts", name="contree")
+    cli_scripts = metapackage.entry_points.select(group="console_scripts")
+    sdk_scripts = sdk.entry_points.select(group="console_scripts")
+    assert cli_scripts["contree"].value == sdk_scripts["contree"].value
 
     executable = shutil.which("contree", path=sysconfig.get_path("scripts"))
     assert executable is not None

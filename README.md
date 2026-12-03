@@ -5,7 +5,7 @@
 
 Command-line client for the [ConTree](https://contree.dev) sandboxing platform — secure, VM-isolated sandboxes with git-like branching for AI agents and developers.
 
-`contree-sdk` provides the `contree` command. The `contree-cli` package installs the SDK for compatibility.
+`contree-cli` and `contree-sdk` install the same `contree` command. The SDK implements the command.
 
 ```bash
 eval $(contree use tag:ubuntu:latest)   # pick a base image for current session
@@ -35,10 +35,10 @@ contree session rollback -- -2          # or rewind two steps
 pip install contree-cli
 ```
 
-Install the SDK directly with [uv](https://docs.astral.sh/uv/):
+You can also install the CLI with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv tool install contree-sdk
+uv tool install contree-cli
 ```
 
 <details>
@@ -46,7 +46,7 @@ uv tool install contree-sdk
 
 ```bash
 # pipx
-pipx install contree-sdk
+pipx install contree-cli
 
 # From source
 git clone https://github.com/nebius/contree-cli.git
@@ -68,14 +68,13 @@ Python 3.10 through 3.14.
 
 ### Upgrade from the standalone CLI
 
-Remove the old `contree-cli` tool before installing `contree-sdk` with `uv tool` or pipx.
+Upgrade `contree-cli` with the tool you used to install it.
 
-In a pip environment, remove the old `contree-cli` package first. Reinstall the SDK to restore the `contree` command if the SDK was already installed in that environment.
-
-```bash
-pip uninstall contree-cli
-pip install --force-reinstall contree-cli
-```
+| Tool | Command |
+|---|---|
+| uv | `uv tool upgrade contree-cli` |
+| pip | `pip install --upgrade contree-cli` |
+| pipx | `pipx upgrade contree-cli` |
 
 The SDK uses existing authentication profiles and a new default session database. If you set `CONTREE_SESSION_DB`, use a new path for the SDK to preserve the standalone CLI database.
 

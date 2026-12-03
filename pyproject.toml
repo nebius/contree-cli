@@ -29,6 +29,9 @@ dependencies = [
     "contree-sdk>=0.5.3",
 ]
 
+[project.scripts]
+contree = "contree_sdk.cli.__main__:main"
+
 [project.urls]
 Homepage = "https://contree.dev"
 Documentation = "https://docs.contree.dev/cli/"
